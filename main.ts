@@ -26,5 +26,7 @@ if (text.includes("\n") || text.includes("\r")) {
   throw new Error("Entry must be a single line");
 }
 
+// Write the excuse with no trailing newline: the gate counts the
+// file's exact bytes, so the entry is the line and nothing else.
 fs.mkdirSync("/output", { recursive: true });
-fs.writeFileSync("/output/entry.txt", text, "utf8");
+fs.writeFileSync("/output/entry.txt", text, { encoding: "utf8" });
